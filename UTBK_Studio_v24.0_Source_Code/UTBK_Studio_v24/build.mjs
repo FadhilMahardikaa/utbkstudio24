@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.dirname(new URL(import.meta.url).pathname);
+const assets=['index.html','style.css','bank.js','generator.js','advanced.js','mass-bank.js','quality-cases.js','curriculum.js','bank18-data.js','bank18.js','bank19-data.js','bank19.js','academic20-data.js','bank20.js','editorial24.js','bank24.js','app.js','more-cards.js','experience.js','quality.js','snapshot.js','adaptive.js','account.js','curated16.js','upgrade16.js','reference-items17.js','reference17.js','engine20.js','engine24.js'];
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+let html=read('index.html').replace(/<link rel="stylesheet" href="style\.css\?v=12">/,'<style>'+read('style.css')+'</style>').replace(/<script src="([^"?]+)\?v=12"><\/script>/g,(_,f)=>'<script>'+read(f).replace(/<\/script/gi,'<\\/script')+'</script>');
+fs.writeFileSync(path.join(root,'standalone.html'),html);
+const worker=read('snapshot.js')+'\n'+read('worker/api.mjs')+'\nconst SITE_HTML='+JSON.stringify(html)+';\nexport default {async fetch(req, env){const url=new URL(req.url);if(url.pathname==="/api/progress")return progressApi12(req,env);if(url.pathname!=="/"&&url.pathname!=="/index.html")return new Response("Not found",{status:404});if(req.method!=="GET"&&req.method!=="HEAD")return new Response("Method not allowed",{status:405});return new Response(req.method==="HEAD"?null:SITE_HTML,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"same-origin","Permissions-Policy":"camera=(), microphone=(), geolocation=()"}})}};\n';
+fs.rmSync(path.join(root,'dist'),{recursive:true,force:true});fs.mkdirSync(path.join(root,'dist/server'),{recursive:true});fs.mkdirSync(path.join(root,'dist/.openai'),{recursive:true});fs.writeFileSync(path.join(root,'dist/server/index.js'),worker);fs.copyFileSync(path.join(root,'.openai/hosting.json'),path.join(root,'dist/.openai/hosting.json'));
+console.log('Build Worker + standalone: '+html.length+' characters');

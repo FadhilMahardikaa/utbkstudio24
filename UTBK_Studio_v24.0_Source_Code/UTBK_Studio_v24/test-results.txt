@@ -1,0 +1,9 @@
+Audit struktur seluruh katalog: {"total":10000,"issues":[],"passed":10000,"distribution":{"A":2012,"B":1966,"C":2055,"D":1961,"E":2006},"by":{"PPU":5000,"PBM":5000},"topics":{"PPU":14,"PBM":16},"families":60,"groups":1200,"reasonCount":50000}
+Paket bacaan: 600 PPU dan 600 PBM, masing-masing 5 soal; 6 tema; semua topik ada.
+10.000 soal unik di bank; semua tingkat/topik/sumber diuji.
+Generator: 10.000 soal diuji; 3802 variasi berbeda ditemukan dalam sampel.
+Simulasi PPU/PBM, hitung mundur, dan pengumpulan otomatis diuji.
+Audit panel, laporan lokal dan penghapusan diuji.
+Adaptif: langkah berikutnya, batas navigasi, perubahan level, bukti jawaban, target, peta kemampuan, cadangan lokal tervalidasi.
+Smoke test berhasil: konfigurasi, mode latihan, mode tryout, cek, simpan, tanda, skor, riwayat, statistik, ulangan, tema.
+Worker: real SQLite migration, auth rejection, cross-origin rejection, validation, create/read/update/delete, conflict, per-user isolation, and HTML all passed.
